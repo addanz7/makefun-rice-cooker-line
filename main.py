@@ -21,6 +21,8 @@ def cooker_line(path=LINE_FILE):
         raise ValueError("one line only; the cooker does not do paragraphs")
     if len(spoken) > CEILING:
         raise ValueError(f"line is {len(spoken)} chars, over the {CEILING} cap")
+    if " I " not in f" {spoken} " and " me" not in spoken:
+        raise ValueError("the cooker speaks for itself, in the first person")
     return spoken
 
 
